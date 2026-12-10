@@ -4,7 +4,8 @@ import { ToastContainer, toast } from "react-toastify";
 import api from "../../api";
 
 const dashboardUrl =
-  "https://zerodha-dash-c39sdkkw4-vikash-980s-projects.vercel.app/";
+  // "https://zerodha-dash-c39sdkkw4-vikash-980s-projects.vercel.app/"
+  import.meta.env.VITE_DASHBOARD_URL || "https://zerodha-dash.vercel.app/";
 
 const Login = () => {
   const [inputValue, setInputValue] = useState({
