@@ -15,6 +15,7 @@ app.disable("etag");
 const isProduction = process.env.NODE_ENV === "production";
 const allowedOrigins = [
   "https://zerodha.vercel.app",
+  "https://zerodha-henna-ten.vercel.app",
   "https://zerodha-dash.vercel.app",
   process.env.FRONTEND_URL,
   process.env.DASHBOARD_URL,
@@ -22,7 +23,17 @@ const allowedOrigins = [
   ...(!isProduction ? ["http://localhost:3000", "http://localhost:3001"] : []),
 ]
   .map((origin) => origin && origin.trim())
-  .filter(Boolean  );
+  .filter(Boolean);
+// const allowedOrigins = [
+//   "https://zerodha.vercel.app",
+//   "https://zerodha-dash.vercel.app",
+//   process.env.FRONTEND_URL,
+//   process.env.DASHBOARD_URL,
+//   ...(process.env.ALLOWED_ORIGINS || "").split(","),
+//   ...(!isProduction ? ["http://localhost:3000", "http://localhost:3001"] : []),
+// ]
+//   .map((origin) => origin && origin.trim())
+//   .filter(Boolean  );
 
   if (!MONGO_URL || !process.env.TOKEN_KEY) {
     console.error("MONGO_URL and TOKEN_KEY must be configured before starting the API");
